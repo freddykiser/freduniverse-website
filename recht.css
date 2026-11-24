@@ -1,0 +1,59 @@
+/* Gemeinsamer Stil für Impressum und Datenschutz (FRED CI: Black, Gold, Cream) */
+:root {
+  --black: #0A0A0A;
+  --gold: #C9A96E;
+  --gold-dim: rgba(201,169,110,0.15);
+  --gold-border: rgba(201,169,110,0.25);
+  --cream: #F5EFE6;
+  --cream-soft: rgba(245,239,230,0.8);
+  --muted: #948A7C;
+  --card: #141210;
+  --rule: rgba(201,169,110,0.2);
+  --display: 'Playfair Display', Georgia, serif;
+  --body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--black); color: var(--cream); font-family: var(--body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+header { border-bottom: 1px solid rgba(201,169,110,0.12); }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.mark { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.5px; color: var(--cream); line-height: 1; white-space: nowrap; }
+.mark:hover { text-decoration: none; }
+.mark span { color: var(--gold); }
+.mark i { font-family: var(--body); font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+.lang { display: flex; border: 1px solid var(--gold-border); border-radius: 20px; overflow: hidden; }
+.lang button { background: none; border: 0; color: var(--muted); font: 600 11px/1 var(--body); letter-spacing: 1.5px; padding: 7px 11px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--gold-dim); color: var(--gold); }
+
+main { padding-top: 72px; padding-bottom: 96px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 44px); line-height: 1.15; margin-bottom: 12px; }
+.stand { font-size: 13px; color: var(--muted); margin-bottom: 48px; }
+.intro { color: var(--cream-soft); margin-bottom: 40px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 44px 0 12px; padding-top: 28px; border-top: 1px solid var(--rule); }
+h3 { font-size: 15px; font-weight: 600; margin: 20px 0 6px; color: var(--cream); }
+p, li { color: var(--cream-soft); font-size: 15px; }
+p + p { margin-top: 10px; }
+ul { list-style: none; margin-top: 8px; }
+li { padding: 6px 0 6px 22px; position: relative; }
+li::before { content: "·"; position: absolute; left: 6px; color: var(--gold); font-weight: 700; }
+strong { color: var(--cream); font-weight: 600; }
+address { font-style: normal; color: var(--cream-soft); }
+
+/* Platzhalter, die Freddy noch ausfüllen oder prüfen muss */
+.todo { background: var(--gold-dim); color: var(--gold); border: 1px dashed var(--gold); border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+
+footer { border-top: 1px solid var(--rule); padding: 40px 0 48px; }
+.foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+.foot a { color: var(--muted); }
+.foot ul { display: flex; gap: 24px; margin: 0; }
+.foot li { padding: 0; }
+.foot li::before { content: none; }
+
+[data-lang-block] { display: none; }
+[data-lang-block].on { display: block; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }

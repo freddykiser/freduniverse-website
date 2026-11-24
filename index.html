@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRED· Universe</title>
+<meta name="description" content="FRED ist dein persönlicher Concierge für das Leben. Für Reisende und für alle, die ihr Zuhause noch besser kennenlernen wollen. Empfohlen wird, was gut ist und passt, nie was bezahlt ist.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --gold: #C9A96E;
+    --gold-dim: rgba(201,169,110,0.15);
+    --gold-border: rgba(201,169,110,0.25);
+    --cream: #F5EFE6;
+    --cream-soft: rgba(245,239,230,0.8);
+    --muted: #948A7C;
+    --card: #141210;
+    --rule: rgba(201,169,110,0.2);
+    --display: 'Playfair Display', Georgia, serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+  /* Kopf */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,10,0.88);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,169,110,0.12);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .mark { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.5px; text-decoration: none; line-height: 1; white-space: nowrap; }
+  .mark span { color: var(--gold); }
+  .mark i { font-family: var(--body); font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--cream); }
+  .lang { display: flex; border: 1px solid var(--gold-border); border-radius: 20px; overflow: hidden; }
+  .lang button {
+    background: none; border: 0; color: var(--muted); font: 600 11px/1 var(--body);
+    letter-spacing: 1.5px; padding: 7px 11px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--gold-dim); color: var(--gold); }
+  @media (max-width: 760px) { nav .nav-link { display: none; } }
+
+  /* Typo-Bausteine */
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.15; margin-bottom: 24px; }
+  .rule { width: 40px; height: 2px; background: var(--gold); margin-bottom: 28px; }
+  .lead { color: var(--cream-soft); max-width: 640px; }
+  .lead + .lead { margin-top: 16px; }
+  section { padding: 104px 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 600px) { section { padding: 72px 0; } }
+
+  /* Hero */
+  .hero { padding-top: 128px; padding-bottom: 112px; border-top: 0; }
+  .hero h1 { font-size: clamp(42px, 8vw, 88px); line-height: 1.04; letter-spacing: -1px; margin-bottom: 28px; max-width: 900px; }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .hero p { font-size: clamp(17px, 2.2vw, 20px); color: var(--cream-soft); max-width: 600px; margin-bottom: 40px; }
+  .chain { font-size: 13px; color: var(--muted); letter-spacing: .3px; margin-top: 32px; }
+  @media (max-width: 600px) { .hero { padding-top: 72px; padding-bottom: 80px; } .hero h1 { font-size: clamp(38px, 11vw, 48px); } }
+
+  /* Knöpfe */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; font-weight: 500; font-size: 15px;
+    padding: 14px 22px; border-radius: 10px; transition: transform .15s, border-color .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { border: 1px solid var(--gold); color: var(--gold); }
+  .btn-gold:hover { background: var(--gold-dim); }
+  .btn-ghost { border: 1px solid rgba(245,239,230,0.18); color: var(--cream); }
+  .btn-ghost:hover { border-color: rgba(245,239,230,0.4); }
+  .btn small { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); line-height: 1.2; }
+  .btn b { display: block; font-weight: 600; line-height: 1.2; }
+  .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  /* Unterwegs / Zuhause */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+  .side { background: var(--card); border: 1px solid var(--gold-border); border-radius: 12px; padding: 36px; }
+  .side .eyebrow { margin-bottom: 14px; }
+  .side h3 { font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; margin-bottom: 14px; }
+  .side p { color: var(--cream-soft); font-size: 15px; }
+  .side .chain { margin-top: 22px; }
+  @media (max-width: 820px) { .duo { grid-template-columns: 1fr; } .side { padding: 28px 24px; } }
+
+  /* Grundsätze */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .principle { background: var(--card); border: 1px solid var(--gold-border); border-radius: 10px; padding: 28px; }
+  .principle .n { font-family: var(--display); color: var(--gold); font-size: 15px; margin-bottom: 14px; }
+  .principle h3 { font-size: 20px; margin-bottom: 10px; }
+  .principle p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 820px) { .principles { grid-template-columns: 1fr; } }
+
+  /* Produkte */
+  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+  .product { background: var(--card); border: 1px solid var(--gold-border); border-radius: 10px; padding: 28px; position: relative; display: flex; flex-direction: column; }
+  .product.live { border-color: var(--gold); }
+  .badge {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 9px; font-weight: 700; letter-spacing: 2px; padding: 4px 8px; border-radius: 20px;
+    color: var(--muted); background: rgba(148,138,124,0.1);
+  }
+  .live .badge { color: var(--gold); background: var(--gold-dim); }
+  .product .pmark { font-family: var(--display); font-weight: 700; font-size: 26px; margin-bottom: 4px; }
+  .product .pmark span { color: var(--gold); }
+  .product .pmark i { font-family: var(--body); font-style: normal; font-weight: 400; font-size: 20px; color: var(--cream-soft); margin-left: 2px; }
+  .product .what { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .product p { font-size: 14.5px; color: var(--cream-soft); line-height: 1.6; flex: 1; }
+  .product a.more { margin-top: 22px; font-size: 14px; color: var(--gold); text-decoration: none; }
+  .product a.more:hover { text-decoration: underline; }
+  /* FRED connect in eigener Produkt-Palette (CI v1.1): Nachtblau, Himmelblau, Gold-Punkt bleibt */
+  .product.connect { background: #0B1B33; border-color: rgba(169,193,227,0.3); }
+  .product.connect .pmark { color: #F4F7FB; }
+  .product.connect .pmark i { color: #DBE6F3; }
+  .product.connect .what { color: #A9C1E3; }
+  .product.connect p { color: rgba(231,238,247,0.85); }
+  .product.connect .badge { color: #A9C1E3; background: rgba(169,193,227,0.12); }
+  @media (max-width: 820px) { .products { grid-template-columns: 1fr; } }
+
+  /* FRED eats */
+  .eats { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+  .facts { list-style: none; margin: 32px 0 40px; }
+  .facts li { padding: 14px 0 14px 28px; border-top: 1px solid rgba(255,255,255,0.06); position: relative; color: var(--cream-soft); font-size: 15px; }
+  .facts li:last-child { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .facts li::before { content: "✦"; position: absolute; left: 0; top: 14px; color: var(--gold); font-size: 13px; }
+  .phone {
+    border-radius: 36px; overflow: hidden; border: 1px solid var(--gold-border);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6); max-width: 320px; margin: 0 auto;
+  }
+  /* kürzerer Ausschnitt: oben beginnen, unten vor Eingabezeile und Tab-Leiste enden */
+  .phone img { width: 100%; }
+  @media (max-width: 820px) { .eats { grid-template-columns: 1fr; gap: 48px; } .phone { max-width: 280px; } }
+
+  /* Zitat */
+  .quote { text-align: center; }
+  .quote blockquote { font-family: var(--display); font-style: italic; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.35; max-width: 760px; margin: 0 auto 20px; text-wrap: balance; }
+  .quote .quote-sub { font-size: clamp(15px, 1.8vw, 17px); color: var(--cream-soft); margin: 0 auto 24px; }
+  .quote cite { font-style: normal; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* Betriebe */
+  .partners { background: var(--card); border: 1px solid var(--gold-border); border-radius: 14px; padding: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .partners h2 { margin-bottom: 16px; }
+  .plist { list-style: none; }
+  .plist li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.06); font-size: 15px; color: var(--cream-soft); }
+  .plist li:first-child { border-top: 0; padding-top: 0; }
+  .plist li strong { color: var(--cream); font-weight: 600; display: block; }
+  .partners .actions { margin-top: 32px; }
+  @media (max-width: 820px) { .partners { grid-template-columns: 1fr; padding: 32px 24px; gap: 32px; } }
+
+  /* Fuss */
+  footer { border-top: 1px solid var(--rule); padding: 48px 0 56px; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .foot .mark { font-size: 22px; }
+  .foot p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .foot ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  .foot ul a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .foot ul a:hover { color: var(--cream); }
+
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#" aria-label="FRED Universe Startseite">FRED<span>·</span><i>Universe</i></a>
+    <nav>
+      <a class="nav-link" href="#idee" data-i18n="nav_idea">Die Idee</a>
+      <a class="nav-link" href="#produkte" data-i18n="nav_products">Produkte</a>
+      <a class="nav-link" href="#betriebe" data-i18n="nav_partners">Für Betriebe</a>
+      <div class="lang" role="group" aria-label="Sprache">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · FRED Universe -->
+  <div class="wrap hero">
+    <div class="eyebrow">FRED· Universe</div>
+    <h1 data-i18n-html="hero_title">Dein Concierge <em>fürs Leben.</em></h1>
+    <p data-i18n="hero_text">Ob du unterwegs bist oder deine eigene Stadt neu entdecken willst: FRED nimmt dir die Suche ab und empfiehlt, was wirklich zu dir passt.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#produkte" data-i18n="hero_cta">Die FRED-Produkte</a>
+      <a class="btn btn-ghost" href="#idee" data-i18n="hero_cta2">Was ist FRED?</a>
+    </div>
+    <div class="chain" data-i18n="hero_chain">Für Reisende · für Einheimische · nie bezahlt, immer ehrlich</div>
+  </div>
+
+  <!-- 2 · Unterwegs und zuhause -->
+  <section id="fuer-wen">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="who_eyebrow">Für wen</div>
+      <h2 data-i18n="who_title">Unterwegs wie zuhause.</h2>
+      <div class="duo">
+        <div class="side">
+          <div class="eyebrow" data-i18n="travel_eyebrow">Unterwegs</div>
+          <h3 data-i18n="travel_title">Eine fremde Stadt, als wärst du von hier.</h3>
+          <p data-i18n="travel_text">Du kommst an und weisst sofort, wo es gut ist. Ich hab schon geschaut, was zu dir passt, und erspare dir die Suche durch Listen und Bewertungen.</p>
+          <div class="chain" data-i18n="travel_chain">ankommen · wissen · geniessen</div>
+        </div>
+        <div class="side">
+          <div class="eyebrow" data-i18n="home_eyebrow">Zuhause</div>
+          <h3 data-i18n="home_title">Deine Stadt, neu entdeckt.</h3>
+          <p data-i18n="home_text">Auch wer seit Jahren hier lebt, kennt längst nicht alles. Ich zeige dir die Orte, die du noch nicht kennst und die genau zu dir passen.</p>
+          <div class="chain" data-i18n="home_chain">neu · passend · um die Ecke</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Haltung -->
+  <section id="idee">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="idea_eyebrow">Die Idee</div>
+      <h2 data-i18n-html="idea_title">FRED ist eine App.<br>Nur eben eine persönlichere.</h2>
+      <div class="rule"></div>
+      <p class="lead" data-i18n="idea_p1">Eine App, die denkt wie ein guter Concierge: Sie kennt deinen Geschmack, ist einen Schritt voraus und weiss, wann sie schweigt. Sie dient dir, nicht einem Werbekunden.</p>
+      <p class="lead" data-i18n="idea_p2">Darum empfehle ich nur, was gut ist und zu dir passt. Nicht, wer am meisten bezahlt, sondern so, wie ich es selbst mögen würde.</p>
+
+      <div class="principles">
+        <div class="principle">
+          <div class="n">01</div>
+          <h3 data-i18n="p1_t">Ehrlich empfohlen</h3>
+          <p data-i18n="p1_d">Keine bezahlten Plätze, keine Werbung. Niemand kann sich bei FRED nach oben kaufen.</p>
+        </div>
+        <div class="principle">
+          <div class="n">02</div>
+          <h3 data-i18n="p2_t">Ganz im Dienst</h3>
+          <p data-i18n="p2_d">Professionell und aufmerksam, wie ein guter Concierge. Ich hab schon geschaut, bevor du fragst.</p>
+        </div>
+        <div class="principle">
+          <div class="n">03</div>
+          <h3 data-i18n="p3_t">Persönlich</h3>
+          <p data-i18n="p3_d">Wie ein Freund, der zufällig Experte ist. Ich empfehle klar, erkläre kurz, und die Wahl bleibt bei dir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Produkte -->
+  <section id="produkte">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="prod_eyebrow">Das FRED-Universum</div>
+      <h2 data-i18n="prod_title">Ein Concierge. Für immer mehr Bereiche.</h2>
+      <div class="rule"></div>
+      <p class="lead" data-i18n="prod_text">FRED ist eine Beziehung, keine Transaktion. Jedes Produkt steht für sich, aber es ist immer der gleiche FRED: gleicher Ton, gleiche Werte. Je mehr du ihn nutzt, desto besser kennt er dich, egal wo du ihn brauchst.</p>
+
+      <div class="products">
+        <div class="product live">
+          <span class="badge">LIVE</span>
+          <div class="pmark">FRED<span>·</span><i>eats</i></div>
+          <div class="what" data-i18n="prod_eats_what">Restaurants, Bars, Cafés</div>
+          <p data-i18n="prod_eats_text">Der Concierge fürs Essen und Trinken. Er kennt die Stadt und deinen Geschmack und sagt dir in einem Satz, warum ein Lokal zu dir passt.</p>
+          <a class="more" href="#eats" data-i18n="prod_eats_more">Mehr zu FRED eats →</a>
+        </div>
+        <div class="product connect">
+          <span class="badge" data-i18n="badge_soon">BALD</span>
+          <div class="pmark">FRED<span>·</span><i>connect</i></div>
+          <div class="what" data-i18n="prod_connect_what">eSIMs vom lokalen Netz</div>
+          <p data-i18n="prod_connect_text">Du bekommst, was die Einheimischen haben, zum Preis der Einheimischen. Direkt vom lokalen Netzbetreiber, ohne Zwischenhändler. Um den Rest kümmere ich mich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Zitat -->
+  <section class="quote">
+    <div class="wrap">
+      <blockquote data-i18n="quote">„Nicht die Top 3 für alle. Das Richtige für dich, genau jetzt.“</blockquote>
+      <p class="quote-sub" data-i18n="quote_sub">Meine Empfehlung kann man nicht kaufen. Nur verdienen.</p>
+      <cite>— FRED</cite>
+    </div>
+  </section>
+
+  <!-- 6 · FRED eats im Detail -->
+  <section id="eats">
+    <div class="wrap eats">
+      <div>
+        <div class="eyebrow" data-i18n="eats_eyebrow">FRED· eats · jetzt verfügbar</div>
+        <h2 data-i18n="eats_title">Du musst heute Abend nicht suchen.</h2>
+        <p class="lead" data-i18n="eats_text">FRED eats lernt, was du magst, und schlägt dir Lokale vor, die wirklich zu dir passen. Mit ein paar ehrlichen Sätzen, warum.</p>
+        <ul class="facts">
+          <li data-i18n="eats_f1">Jedes Lokal in Luzern von Hand geprüft, rund 480 Restaurants, Bars und Cafés</li>
+          <li data-i18n="eats_f2">Vorschläge nach deinem Geschmack: Küche, Stil, Budget, Ernährung</li>
+          <li data-i18n="eats_f3">Frag FRED einfach: „Italienisch, ruhig, heute Abend“</li>
+          <li data-i18n="eats_f4">In Deutsch, Englisch, Französisch und Spanisch</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://apps.apple.com/app/id6772123795" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.960-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.580-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.39-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.68-1.28z"/></svg>
+            <span><small data-i18n="dl_apple">Laden im</small><b>App Store</b></span>
+          </a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.askfred.app" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l9.7-9.7L3.6 2.3zm10.6 8.8 2.7-2.7L5.3 1.8c-.3-.2-.7-.2-.9-.1l9.8 9.4zm0 1.8-9.8 9.4c.2.1.6.1.9-.1l11.6-6.6-2.7-2.7zm6.3-2.3-2.7-1.5-3 2.9 3 2.9 2.7-1.5c.8-.5.8-2.3 0-2.8z"/></svg>
+            <span><small data-i18n="dl_google">Jetzt bei</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="phone">
+          <img src="img/eats-fuer-dich.jpg" width="606" height="899" alt="FRED eats auf dem iPhone: persönliche Vorschläge in Luzern mit FRED-Score und kurzem Concierge-Text" data-i18n-alt="eats_img_alt">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Betriebe -->
+  <section id="betriebe">
+    <div class="wrap">
+      <div class="partners">
+        <div>
+          <div class="eyebrow" data-i18n="part_eyebrow">Für Restaurants und Hotels</div>
+          <h2 data-i18n="part_title">Ihr seid schon bei FRED.</h2>
+          <p class="lead" data-i18n="part_text">Ich empfehle Lokale, weil sie passen, nicht weil sie bezahlen. Wenn ihr euren Eintrag prüfen oder eure aktuelle Karte schicken wollt, schreibt mir.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="mailto:freddy@freduniverse.com" data-i18n="part_cta">Schreib mir</a>
+          </div>
+        </div>
+        <ul class="plist">
+          <li><strong data-i18n="part_r_t">Restaurants, Bars, Cafés</strong><span data-i18n="part_r_d">Eintrag prüfen, Speisekarte und Fotos schicken. Gratis. So findet euch jeder, der ein Gericht sucht, das ihr kocht.</span></li>
+          <li><strong data-i18n="part_h_t">Hotels und Gastgeber</strong><span data-i18n="part_h_d">Ein Concierge für eure Gäste, ohne Aufwand. Ihr bekommt eine Karte mit QR-Code für Zimmer oder Rezeption.</span></li>
+          <li><strong data-i18n="part_n_t">Keine bezahlten Plätze</strong><span data-i18n="part_n_d">Niemand kann sich bei FRED nach oben kaufen. Darum vertrauen die Gäste den Empfehlungen.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="mark">FRED<span>·</span><i>Universe</i></div>
+      <p data-i18n="foot_tag">Dein persönlicher Concierge. Aus Luzern.</p>
+    </div>
+    <ul>
+      <li><a href="mailto:support@freduniverse.com">Support</a></li>
+      <li><a href="impressum.html" data-i18n="foot_imp">Impressum</a></li>
+      <li><a href="datenschutz.html" data-i18n="foot_priv">Datenschutz</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  const T = {
+    en: {
+      nav_idea: "The idea", nav_products: "Products", nav_partners: "For businesses",
+      hero_title: "Your concierge <em>for life.</em>",
+      hero_text: "Whether you’re travelling or rediscovering your own city: FRED does the searching for you and recommends what truly suits you.",
+      hero_cta: "The FRED products", hero_cta2: "What is FRED?",
+      hero_chain: "For travellers · for locals · never paid, always honest",
+      who_eyebrow: "Who it’s for",
+      who_title: "On the road and at home.",
+      travel_eyebrow: "On the road",
+      travel_title: "A new city, as if you were from here.",
+      travel_text: "You arrive and know right away where it’s good. I’ve already looked at what suits you, so you don’t have to dig through lists and reviews.",
+      travel_chain: "arrive · know · enjoy",
+      home_eyebrow: "At home",
+      home_title: "Your city, rediscovered.",
+      home_text: "Even after years in one place, nobody knows everything. I show you the places you haven’t found yet that suit you perfectly.",
+      home_chain: "new · fitting · around the corner",
+      idea_eyebrow: "The idea",
+      idea_title: "FRED is an app.<br>Just a more personal one.",
+      idea_p1: "An app that thinks like a good concierge: it knows your taste, is a step ahead and knows when to stay quiet. It serves you, not an advertiser.",
+      idea_p2: "That’s why I only recommend what’s good and suits you. Not whoever pays the most, but the way I’d like it myself.",
+      p1_t: "Honest recommendations", p1_d: "No paid placements, no ads. Nobody can buy their way up on FRED.",
+      p2_t: "At your service", p2_d: "Professional and attentive, like a good concierge. I’ve already looked before you ask.",
+      p3_t: "Personal", p3_d: "Like a friend who happens to be an expert. I recommend clearly, explain briefly, and the choice is yours.",
+      prod_eyebrow: "The FRED universe",
+      prod_title: "One concierge. For more and more of life.",
+      prod_text: "FRED is a relationship, not a transaction. Every product stands on its own, but it’s always the same FRED: same tone, same values. The more you use him, the better he knows you, wherever you need him.",
+      prod_eats_what: "Restaurants, bars, cafés",
+      prod_eats_text: "The concierge for eating and drinking. He knows the city and your taste, and tells you in one sentence why a place suits you.",
+      prod_eats_more: "More about FRED eats →",
+      badge_soon: "SOON",
+      prod_connect_what: "eSIMs from the local network",
+      prod_connect_text: "You get what the locals have, at the locals’ price. Straight from the local network operator, no middlemen. I’ll take care of the rest.",
+      quote: "“Not the top 3 for everyone. The right place for you, right now.”",
+      quote_sub: "My recommendation can’t be bought. Only earned.",
+      eats_eyebrow: "FRED· eats · available now",
+      eats_title: "You don’t have to search tonight.",
+      eats_text: "FRED eats learns what you like and suggests places that really suit you. With a few honest words on why.",
+      eats_f1: "Every place in Lucerne checked by hand, around 480 restaurants, bars and cafés",
+      eats_f2: "Suggestions based on your taste: cuisine, style, budget, diet",
+      eats_f3: "Just ask FRED: “Italian, quiet, tonight”",
+      eats_f4: "In English, German, French and Spanish",
+      dl_apple: "Download on the", dl_google: "Get it on",
+      eats_img_alt: "FRED eats on an iPhone: personal suggestions in Lucerne with FRED score and a short concierge note",
+      part_eyebrow: "For restaurants and hotels",
+      part_title: "You’re already on FRED.",
+      part_text: "I recommend places because they fit, not because they pay. If you’d like to check your listing or send your current menu, write to me.",
+      part_cta: "Write to me",
+      part_r_t: "Restaurants, bars, cafés", part_r_d: "Check your listing, send your menu and photos. Free. That way anyone looking for a dish you cook will find you.",
+      part_h_t: "Hotels and hosts", part_h_d: "A concierge for your guests, with no effort. You get a card with a QR code for rooms or reception.",
+      part_n_t: "No paid placements", part_n_d: "Nobody can buy their way up on FRED. That’s why guests trust the recommendations.",
+      foot_tag: "Your personal concierge. From Lucerne.",
+      foot_imp: "Legal notice", foot_priv: "Privacy"
+    }
+  };
+  const DE = {};
+  document.querySelectorAll("[data-i18n]").forEach(el => DE[el.dataset.i18n] = el.textContent);
+  document.querySelectorAll("[data-i18n-html]").forEach(el => DE[el.dataset.i18nHtml] = el.innerHTML);
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => DE[el.dataset.i18nAlt] = el.alt);
+  T.de = DE;
+
+  function setLang(lang) {
+    const d = T[lang] || T.de;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => { const v = d[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => { const v = d[el.dataset.i18nAlt]; if (v) el.alt = v; });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("fred-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+  let start = "";
+  try { start = localStorage.getItem("fred-lang") || ""; } catch (e) {}
+  if (!start) start = (navigator.language || "de").toLowerCase().startsWith("de") ? "de" : "en";
+  if (start !== "de") setLang(start);
+</script>
+</body>
+</html>
