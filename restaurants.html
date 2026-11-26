@@ -97,7 +97,7 @@
   .ph-card div { flex: 1; }
   .ph-check { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--app-line); display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #000; flex-shrink: 0; }
   .ph-card.on .ph-check { background: var(--app-gold); border-color: var(--app-gold); }
-  .ph-btn { margin-top: 14px; background: var(--app-gold); color: #000; text-align: center; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 12px; }
+  .ph-btn { margin-top: 14px; border: 1px solid var(--app-gold2); color: var(--app-gold2); text-align: center; font-weight: 600; font-size: 13px; border-radius: 14px; padding: 11px; }
   .ph-note { text-align: center; font-size: 11px; color: var(--app-fa); margin-top: 12px; letter-spacing: .3px; }
 
   /* Wie ich auswähle */
@@ -212,12 +212,12 @@
       </div>
       <div class="ph-title" data-i18n="ph_title">Was gibt's Neues?</div>
       <div class="ph-sub" data-i18n="ph_sub">Schick mir, was sich geändert hat. Ich prüfe es und zeige es euren Gästen.</div>
-      <div class="ph-card on"><span class="ph-ico">📄</span><div><b data-i18n="ph_menu">Speisekarte</b><small data-i18n="ph_menu_s">Heute aktualisiert · 4 Sprachen</small></div><span class="ph-check">✓</span></div>
-      <div class="ph-card on"><span class="ph-ico">🗓️</span><div><b data-i18n="ph_event">Vegan Lunch</b><small data-i18n="ph_event_s">15.12. · erscheint am Tag davor</small></div><span class="ph-check">✓</span></div>
-      <div class="ph-card"><span class="ph-ico">📷</span><div><b data-i18n="ph_photos">Fotos</b><small data-i18n="ph_photos_s">Gerichte, Raum, Terrasse</small></div><span class="ph-check"></span></div>
-      <div class="ph-card"><span class="ph-ico">🕒</span><div><b data-i18n="ph_hours">Öffnungszeiten</b><small data-i18n="ph_hours_s">Ferien, Ruhetage</small></div><span class="ph-check"></span></div>
-      <div class="ph-btn" data-i18n="ph_send">Senden</div>
-      <div class="ph-note" data-i18n="ph_note">Vorschau · kommt mit der nächsten App-Version</div>
+      <div class="ph-card on"><span class="ph-ico">📄</span><div><b data-i18n="ph_menu">Neue Speisekarte</b><small data-i18n="ph_menu_s">Freigegeben am 25.11. ✓</small></div><span class="ph-check">✓</span></div>
+      <div class="ph-card on"><span class="ph-ico">🗓️</span><div><b data-i18n="ph_event">Events und Spezielles</b><small data-i18n="ph_event_s">Geschickt am 26.11. · ich prüfe es</small></div><span class="ph-check">✓</span></div>
+      <div class="ph-card"><span class="ph-ico">📷</span><div><b data-i18n="ph_photos">Fotos</b><small data-i18n="ph_photos_s">Noch nichts geschickt</small></div><span class="ph-check"></span></div>
+      <div class="ph-card"><span class="ph-ico">🕒</span><div><b data-i18n="ph_hours">Öffnungszeiten und Ferien</b><small data-i18n="ph_hours_s">Noch nichts geschickt</small></div><span class="ph-check"></span></div>
+      <div class="ph-btn" data-i18n="ph_send">So sehen euch eure Gäste bei FRED ›</div>
+      <div class="ph-note" data-i18n="ph_note">So sieht es in der FRED-App aus</div>
     </div>
   </div>
 
@@ -301,7 +301,7 @@
       <div class="feat-grid">
         <div class="feat"><span class="ico">📄</span><div>
           <b data-i18n="a1_t">Neue Speisekarte</b>
-          <span data-i18n="a1_d">Foto oder PDF genügt. Ich lese sie und zeige sie in meinem Design, in Deutsch, Englisch, Französisch und Spanisch.</span>
+          <span data-i18n="a1_d">Fotos, Seite für Seite, oder eine Datei (PDF, Word …). Ich lese sie und zeige sie in meinem Design, in Deutsch, Englisch, Französisch und Spanisch.</span>
         </div></div>
         <div class="feat"><span class="ico">🗓️</span><div>
           <b data-i18n="a2_t">Events und Spezielles</b>
@@ -317,12 +317,12 @@
           <span data-i18n="a4_d">Damit niemand vor verschlossener Tür steht und ich euch nur vorschlage, wenn ihr offen habt.</span>
         </div></div>
         <div class="feat"><span class="ico">💬</span><div>
-          <b data-i18n="a5_t">Feedback an mich</b>
-          <span data-i18n="a5_d">Stimmt etwas in meinem Text nicht? Sagt es mir, ich schaue es mir an.</span>
+          <b data-i18n="a5_t">Nachrichten mit FRED</b>
+          <span data-i18n="a5_d">Eine Frage, ein Hinweis zu meinem Text? Schreibt mir direkt in der App, ich antworte dort.</span>
         </div></div>
         <div class="feat"><span class="ico">👥</span><div>
           <b data-i18n="a6_t">Fürs ganze Team</b>
-          <span data-i18n="a6_d">Wer das Lokal verbindet, zeigt in der App einen QR-Code. Koch und Service scannen ihn und haben denselben Zugang.</span>
+          <span data-i18n="a6_d">Wer das Lokal verbindet, ist Admin und zeigt in der App einen QR-Code. Küche und Service scannen ihn mit der iPhone-Kamera oder geben den Code ein und haben denselben Zugang.</span>
         </div></div>
       </div>
       <p class="check-note" data-i18n="acc_check">✓ Alles prüfe ich, bevor es erscheint.</p>
@@ -358,23 +358,25 @@
           <div class="step-head"><div class="prog"><i class="done"></i><i class="cur"></i><i></i><i></i><i></i></div><span class="step-num">2/5</span></div>
           <b data-i18n="s2_t">„Für Restaurants“ öffnen</b>
           <div class="path"><em data-i18n="s2_p1">Profil</em>→<em data-i18n="s2_p2">Für Restaurants</em></div>
+          <span data-i18n="s2_d">Zuerst anmelden. So bleibt euer Restaurant sicher mit eurem Konto verbunden.</span>
         </div>
         <div class="step">
           <div class="step-head"><div class="prog"><i class="done"></i><i class="done"></i><i class="cur"></i><i></i><i></i></div><span class="step-num">3/5</span></div>
           <b data-i18n="s3_t">Euer Restaurant wählen</b>
-          <span data-i18n="s3_d">Ihr seid schon bei mir. Einfach suchen und antippen.</span>
+          <span data-i18n="s3_d">Ihr seid schon bei mir. Einfach suchen und antippen. Nicht dabei? Schreib mir, dann nehme ich euch auf.</span>
         </div>
         <div class="step">
           <div class="step-head"><div class="prog"><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i><i></i></div><span class="step-num">4/5</span></div>
           <b data-i18n="s4_t">Bestätigen</b>
-          <span data-i18n="s4_d">Mit einer E-Mail-Adresse eures Restaurants: Ich schicke einen Code. Ohne eigene Adresse genügt das Foto einer Rechnung, das ich prüfe.</span>
+          <span data-i18n="s4_d">Mit einer E-Mail-Adresse eures Restaurants (gleiche Domain wie eure Website): Ich schicke einen Code. Ohne eigene Adresse genügt das Foto einer Rechnung, das ich prüfe.</span>
         </div>
         <div class="step">
           <div class="step-head"><div class="prog"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="cur"></i></div><span class="step-num">5/5</span></div>
           <b data-i18n="s5_t">Loslegen</b>
-          <span data-i18n="s5_d">Speisekarte, Events, Fotos schicken. Und das Team per QR-Code dazuholen.</span>
+          <span data-i18n="s5_d">Speisekarte, Events, Fotos und Öffnungszeiten schicken. Und das Team per QR-Code dazuholen.</span>
         </div>
       </div>
+      <p class="check-note" data-i18n="go_team">Ihr seid im Team? Den Code zeigt euch euer Admin. Scannen oder in der App eingeben: Profil → Für Restaurants → „Ich habe einen Team-Code“.</p>
     </div>
   </section>
 
@@ -423,11 +425,11 @@
       phone_aria: "Preview: restaurant access in the FRED app",
       ph_eyebrow: "For restaurants", ph_title: "What's new?",
       ph_sub: "Send me what has changed. I check it and show it to your guests.",
-      ph_menu: "Menu", ph_menu_s: "Updated today · 4 languages",
-      ph_event: "Vegan lunch", ph_event_s: "15 Dec · shows the day before",
-      ph_photos: "Photos", ph_photos_s: "Dishes, room, terrace",
-      ph_hours: "Opening hours", ph_hours_s: "Holidays, closing days",
-      ph_send: "Send", ph_note: "Preview · coming with the next app version",
+      ph_menu: "New menu", ph_menu_s: "Approved on 25 Nov ✓",
+      ph_event: "Events and specials", ph_event_s: "Sent on 26 Nov · I'm checking it",
+      ph_photos: "Photos", ph_photos_s: "Nothing sent yet",
+      ph_hours: "Opening hours and holidays", ph_hours_s: "Nothing sent yet",
+      ph_send: "How your guests see you on FRED ›", ph_note: "This is how it looks in the FRED app",
       how_eyebrow: "How I choose",
       how_title: "I know your place. And I know the guest.",
       how_text: "I compare what I know about you with what the guest is looking for and likes. Not who has the most stars, but what suits this person at this moment.",
@@ -444,13 +446,13 @@
       acc_eyebrow: "Restaurant access",
       acc_title: "Up to date in seconds. Right from your iPhone.",
       acc_text: "No computer, no agency, no login jungle. You take a photo, I do the rest.",
-      a1_t: "New menu", a1_d: "A photo or PDF is enough. I read it and show it in my design, in English, German, French and Spanish.",
+      a1_t: "New menu", a1_d: "Photos, page by page, or a file (PDF, Word …). I read it and show it in my design, in English, German, French and Spanish.",
       a2_t: "Events and specials", a2_d: "With a date. It appears at exactly the right time, to guests who want event tips and who it suits.",
       a2_e1: "Fondue nights · Nov–Feb", a2_e2: "Vegan lunch · 15 Dec",
       a3_t: "Photos", a3_d: "Dishes, room, terrace. Your own pictures instead of random ones from the web.",
       a4_t: "Opening hours and holidays", a4_d: "So nobody stands in front of a closed door, and I only suggest you when you're open.",
-      a5_t: "Feedback to me", a5_d: "Something in my text isn't right? Tell me and I'll look at it.",
-      a6_t: "For the whole team", a6_d: "Whoever connects the place shows a QR code in the app. Kitchen and service scan it and get the same access.",
+      a5_t: "Messages with FRED", a5_d: "A question or a note about my text? Write to me right in the app, I'll reply there.",
+      a6_t: "For the whole team", a6_d: "Whoever connects the place is admin and shows a QR code in the app. Kitchen and service scan it with the iPhone camera or enter the code, and get the same access.",
       acc_check: "✓ I check everything before it appears.",
       ben_eyebrow: "What's in it for you",
       ben_title: "More guests who really suit you.",
@@ -460,11 +462,12 @@
       b4: "<strong>Free.</strong> Restaurant access costs nothing.",
       go_eyebrow: "How it works",
       go_title: "Connected in five steps.",
+      go_team: "On the team? Your admin shows you the code. Scan it or enter it in the app: Profile → For restaurants → “I have a team code”.",
       s1_t: "Get the FRED app", s1_d: "Free on the App Store or Google Play.",
-      s2_t: "Open “For restaurants”", s2_p1: "Profile", s2_p2: "For restaurants",
-      s3_t: "Choose your restaurant", s3_d: "You're already with me. Just search and tap.",
-      s4_t: "Confirm", s4_d: "With an email address of your restaurant: I send you a code. Without your own address, a photo of an invoice is enough, and I check it.",
-      s5_t: "Get started", s5_d: "Send your menu, events, photos. And bring in your team with a QR code.",
+      s2_t: "Open “For restaurants”", s2_p1: "Profile", s2_p2: "For restaurants", s2_d: "Sign in first, so your restaurant stays safely linked to your account.",
+      s3_t: "Choose your restaurant", s3_d: "You're already with me. Just search and tap. Not there? Write to me and I'll add you.",
+      s4_t: "Confirm", s4_d: "With an email address of your restaurant (same domain as your website): I send you a code. Without your own address, a photo of an invoice is enough, and I check it.",
+      s5_t: "Get started", s5_d: "Send your menu, events, photos and opening hours. And bring in your team with a QR code.",
       cta_eyebrow: "Questions?", cta_title: "Write to me.",
       cta_text: "You'd like to check your listing, have a question or would rather talk in person? I'll get back to you.",
       cta_mail: "Write to me",
