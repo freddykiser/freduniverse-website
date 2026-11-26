@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · FRED· eats</title>
+<meta name="description" content="Hilfe zu FRED eats: persönlicher Kontakt, FRED Club, Konto, Restaurants. Jede Mail liest ein Mensch.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --gold: #C9A96E;
+    --gold-dim: rgba(201,169,110,0.15);
+    --gold-border: rgba(201,169,110,0.25);
+    --cream: #F5EFE6;
+    --cream-soft: rgba(245,239,230,0.8);
+    --muted: #948A7C;
+    --card: #141210;
+    --rule: rgba(201,169,110,0.2);
+    --display: 'Playfair Display', Georgia, serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+    --app-el: #141414;
+    --app-faint: #0A0A0A;
+    --app-gold: #9D7530;
+    --app-gold2: #C8A97E;
+    --app-line: #262626;
+    --app-goldline: #3A2F1C;
+    --app-fa: #5C544A;
+    --app-sel: #2A2316;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--cream); font-family: var(--body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 600px) { .wrap { padding: 0 16px; } }
+  [data-lang-block] { display: none; }
+  [data-lang-block].on { display: block; }
+
+  /* Kopf */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(10,10,10,0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,169,110,0.12); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .mark { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.5px; text-decoration: none; line-height: 1; white-space: nowrap; }
+  .mark span { color: var(--gold); }
+  .mark i { font-family: var(--body); font-style: normal; font-weight: 400; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+  .lang { display: flex; border: 1px solid var(--gold-border); border-radius: 20px; overflow: hidden; }
+  .lang button { background: none; border: 0; color: var(--muted); font: 600 11px/1 var(--body); letter-spacing: 1.5px; padding: 7px 11px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--gold-dim); color: var(--gold); }
+
+  /* Typo */
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+  h2 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.15; margin-bottom: 24px; }
+  .rule { width: 40px; height: 2px; background: var(--gold); margin-bottom: 28px; }
+  .lead { color: var(--cream-soft); max-width: 640px; }
+  section { padding: 96px 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 600px) { section { padding: 68px 0; } }
+
+  /* Hero */
+  .hero { padding-top: 112px; padding-bottom: 96px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6.6vw, 72px); line-height: 1.05; letter-spacing: -1px; margin-bottom: 28px; }
+  .hero h1 em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .hero p { font-size: clamp(17px, 2.1vw, 19px); color: var(--cream-soft); max-width: 560px; margin-bottom: 36px; }
+  .chain { font-size: 13px; color: var(--muted); letter-spacing: .3px; margin-top: 28px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 76px; gap: 44px; } }
+
+  /* Knöpfe */
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pill-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 15px 26px; border-radius: 999px; transition: transform .15s, background .2s, border-color .2s; }
+  .pill-btn:hover { transform: translateY(-1px); }
+  .pill-gold { background: var(--app-gold); color: #000; }
+  .pill-gold:hover { background: #AE8438; }
+  .pill-ghost { background: var(--app-el); border: 1px solid var(--app-goldline); color: var(--app-gold2); font-weight: 600; }
+  .pill-ghost:hover { border-color: var(--app-gold); }
+
+  /* Concierge-Karte */
+  .desk { background: var(--card); border: 1px solid var(--gold-border); border-radius: 24px; padding: 32px 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.55); max-width: 380px; width: 100%; margin: 0 auto; }
+  .desk .d-eye { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--app-gold2); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+  .desk .d-eye::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7FCC9C; box-shadow: 0 0 0 4px rgba(127,204,156,0.15); }
+  .desk .d-name { font-family: var(--display); font-size: 26px; line-height: 1.2; margin-bottom: 6px; }
+  .desk .d-sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .desk .d-mail { display: block; text-decoration: none; background: var(--app-sel); border: 1px solid var(--app-gold); border-radius: 14px; padding: 14px 16px; color: var(--app-gold2); font-weight: 600; font-size: 15.5px; word-break: break-word; }
+  .desk .d-mail small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
+  .desk ul { list-style: none; margin-top: 20px; }
+  .desk li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); font-size: 14px; color: var(--cream-soft); }
+  .desk li b { color: var(--app-gold2); font-weight: 600; min-width: 18px; }
+
+  /* Schnellhilfe */
+  .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+  .q { display: block; text-decoration: none; background: var(--app-el); border: 1px solid var(--app-line); border-radius: 16px; padding: 22px 20px; transition: border-color .2s, transform .15s; }
+  .q:hover { border-color: var(--app-gold); transform: translateY(-2px); }
+  .q .ico { font-size: 24px; margin-bottom: 14px; display: block; }
+  .q b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .q span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .q i { display: inline-block; font-style: normal; color: var(--app-gold2); font-size: 13px; margin-top: 12px; }
+  @media (max-width: 900px) { .quick { grid-template-columns: 1fr 1fr; } }
+  .q .ico.star { color: var(--gold); }
+  @media (max-width: 520px) {
+    .quick { gap: 10px; }
+    .q { padding: 16px 14px; }
+    .q .ico { font-size: 20px; margin-bottom: 10px; }
+    .q b { font-size: 15px; }
+    .q span { font-size: 12.5px; }
+    .q i { display: none; }
+  }
+
+  /* Fragen (aufklappbar) */
+  .faq { margin-top: 44px; max-width: 780px; display: grid; gap: 10px; }
+  .faq details { background: var(--app-el); border: 1px solid var(--app-line); border-radius: 16px; overflow: hidden; transition: border-color .2s; scroll-margin-top: 84px; }
+  .faq details[open] { border-color: var(--app-goldline); background: #161410; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; font-weight: 600; font-size: 16px; line-height: 1.35; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--display); font-size: 24px; line-height: 1; color: var(--app-gold2); transition: transform .2s; flex-shrink: 0; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq .a { padding: 0 22px 20px; color: var(--muted); font-size: 15px; line-height: 1.65; }
+  .faq .a p + p { margin-top: 10px; }
+  .faq .a strong { color: var(--cream); font-weight: 600; }
+  .faq .a a { color: var(--app-gold2); }
+  .path { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--app-gold2); margin: 4px 0; }
+  .path em { font-style: normal; background: var(--app-faint); border: 1px solid var(--app-goldline); border-radius: 999px; padding: 3px 10px; }
+  .faq .group { font-size: 11px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--gold); margin: 22px 0 4px 4px; }
+  .faq .group:first-child { margin-top: 0; }
+
+  /* Schluss */
+  .cta { background: var(--card); border: 1px solid var(--gold-border); border-radius: 16px; padding: 56px; text-align: center; }
+  .cta h2 { margin-bottom: 16px; }
+  .cta .lead { margin: 0 auto 32px; }
+  .cta .actions { justify-content: center; }
+  .cta .sign { margin-top: 28px; font-family: var(--display); font-style: italic; color: var(--muted); }
+  @media (max-width: 600px) { .cta { padding: 36px 22px; } }
+
+  /* Fuss */
+  footer { border-top: 1px solid var(--rule); padding: 48px 0 56px; }
+  .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .foot .mark { font-size: 22px; }
+  .foot p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .foot ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  .foot ul a { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .foot ul a:hover { color: var(--cream); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="index.html" aria-label="FRED Universe Startseite">FRED<span>·</span><i>Universe</i></a>
+    <div class="lang" role="group" aria-label="Sprache">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== DEUTSCH ===================== -->
+<main data-lang-block="de" class="on">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">FRED· eats · Support</div>
+      <h1>Ich bin für dich da. <em>Persönlich.</em></h1>
+      <p>Eine Frage, ein Problem oder einfach eine Rückmeldung? Schreib mir. Bei mir landest du nicht in einer Warteschlange, sondern bei einem Menschen, der deine Nachricht liest und dir antwortet.</p>
+      <div class="actions">
+        <a class="pill-btn pill-gold" href="mailto:support@freduniverse.com">Schreib mir</a>
+        <a class="pill-btn pill-ghost" href="#fragen">Häufige Fragen</a>
+      </div>
+      <div class="chain">Jede Mail liest ein Mensch · Antwort meist innert 24 Stunden · Deutsch oder Englisch</div>
+    </div>
+
+    <aside class="desk" aria-label="Kontakt">
+      <div class="d-eye">Concierge-Desk</div>
+      <div class="d-name">So erreichst du mich</div>
+      <div class="d-sub">Schreib einfach, wie du es einem Freund schreiben würdest.</div>
+      <a class="d-mail" href="mailto:support@freduniverse.com">support@freduniverse.com<small>Für alles rund um FRED eats</small></a>
+      <ul>
+        <li><b>1</b><span>Was ist passiert, und wo in der App?</span></li>
+        <li><b>2</b><span>iPhone oder Android</span></li>
+        <li><b>3</b><span>Ein Screenshot hilft mir oft am meisten.</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Schnelle Hilfe</div>
+      <h2>Worum geht es?</h2>
+      <div class="quick">
+        <a class="q" href="#club"><span class="ico star">✦</span><b>FRED Club</b><span>Abo kündigen, wiederherstellen, verwalten.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#konto"><span class="ico">👤</span><b>Konto</b><span>Anmelden, Gerät wechseln, Konto löschen.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#lokale"><span class="ico">🍽️</span><b>Lokale</b><span>Städte, falsche Angaben, fehlende Lokale.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#restaurants"><span class="ico">👨‍🍳</span><b>Für Restaurants</b><span>Lokal verbinden, Speisekarte, Team.</span><i>Zu den Antworten →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="fragen">
+    <div class="wrap">
+      <div class="eyebrow">Häufige Fragen</div>
+      <h2>Die Antworten, die am meisten gesucht werden.</h2>
+      <div class="rule"></div>
+      <div class="faq">
+        <div class="group" id="club">FRED Club</div>
+        <details>
+          <summary>Wie kündige ich den FRED Club?</summary>
+          <div class="a">
+            <p>Das Abo läuft über Apple oder Google, darum kündigst du es in den Einstellungen deines Geräts:</p>
+            <p><strong>iPhone:</strong> <span class="path"><em>Einstellungen</em>→<em>dein Name</em>→<em>Abonnements</em></span></p>
+            <p><strong>Android:</strong> <span class="path"><em>Play Store</em>→<em>Profil</em>→<em>Zahlungen und Abos</em></span></p>
+            <p>Kündigst du mindestens 24 Stunden vor Ablauf, verlängert es sich nicht. Bis zum Ende der bezahlten Zeit bleibt alles offen.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Ich habe bezahlt, aber der Club ist nicht aktiv</summary>
+          <div class="a">
+            <p>Öffne in der App den FRED Club und tippe auf <strong>Käufe wiederherstellen</strong>. Nutze dabei dieselbe Apple-ID bzw. dasselbe Google-Konto wie beim Kauf. Hilft das nicht, schreib mir, ich schaue es mir an.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Was kann ich ohne Abo?</summary>
+          <div class="a">
+            <p>Auch ohne Abo und ohne Anmeldung entdeckst du alle Lokale, die Karte und Events. Der FRED Club öffnet dazu den Chat mit mir, deine Listen und Freunde.</p>
+          </div>
+        </details>
+
+        <div class="group" id="konto">Konto</div>
+        <details>
+          <summary>Wie lösche ich mein Konto?</summary>
+          <div class="a">
+            <p>Direkt in der App: <span class="path"><em>Profil</em>→<em>Account löschen</em></span></p>
+            <p>Was dabei gelöscht wird, steht im <a href="datenschutz.html">Datenschutz</a>. Ein laufendes Abo kündigst du zusätzlich in den Einstellungen deines Geräts, sonst läuft es bei Apple oder Google weiter.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Ich habe ein neues Handy</summary>
+          <div class="a">
+            <p>Melde dich mit demselben Apple- oder Google-Konto an wie vorher. Deine Listen „Will hin“ und „War dort“, dein Profil und deine Freunde sind auf meinem Server gespeichert und kommen mit.</p>
+          </div>
+        </details>
+
+        <div class="group" id="lokale">Lokale</div>
+        <details>
+          <summary>In welchen Städten gibt es FRED?</summary>
+          <div class="a">
+            <p>Im Moment in Luzern und Máncora (Peru). Weitere Städte folgen. Ich prüfe jedes Lokal von Hand, darum wächst FRED Stadt für Stadt und nicht auf einen Schlag.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Eine Angabe zu einem Lokal stimmt nicht</summary>
+          <div class="a">
+            <p>Schreib mir, welches Lokal und was nicht stimmt, zum Beispiel Öffnungszeiten, Speisekarte oder ein geschlossenes Lokal. Ich prüfe es und korrigiere es.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Kann man sich bei FRED einen Platz kaufen?</summary>
+          <div class="a">
+            <p>Nein. Kein Lokal bezahlt für eine Empfehlung oder einen besseren Platz. Meine Empfehlung kann man nicht kaufen. Nur verdienen.</p>
+          </div>
+        </details>
+
+        <div class="group" id="restaurants">Für Restaurants</div>
+        <details>
+          <summary>Wie verbinde ich mein Restaurant?</summary>
+          <div class="a">
+            <p>In der App: <span class="path"><em>Profil</em>→<em>Für Restaurants</em></span></p>
+            <p>Dort wählt ihr euer Lokal und bestätigt es mit einer E-Mail-Adresse des Restaurants oder dem Foto einer Rechnung. Danach schickt ihr mir Speisekarte, Events, Fotos und Öffnungszeiten und holt das Team per QR-Code dazu. Der Restaurant-Zugang ist gratis.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Unser Lokal fehlt oder soll nicht erscheinen</summary>
+          <div class="a">
+            <p>Ist euer Lokal noch nicht bei FRED, schreibt mir, dann nehme ich es auf. Als Admin könnt ihr euer Restaurant in der App jederzeit selbst ausblenden („Nicht bei FRED erscheinen“). Ohne Zugang genügt eine Mail.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">Nicht gefunden?</div>
+        <h2>Schreib mir.</h2>
+        <p class="lead">Keine Frage ist zu klein. Ich lese jede Nachricht selbst und melde mich.</p>
+        <div class="actions">
+          <a class="pill-btn pill-gold" href="mailto:support@freduniverse.com">support@freduniverse.com</a>
+        </div>
+        <p class="sign">„Nicht die Top 3 für alle. Das Richtige für dich, genau jetzt.“</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== ENGLISH ===================== -->
+<main data-lang-block="en">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">FRED· eats · Support</div>
+      <h1>I’m here for you. <em>Personally.</em></h1>
+      <p>A question, a problem or just some feedback? Write to me. You won’t end up in a queue, but with a person who reads your message and replies.</p>
+      <div class="actions">
+        <a class="pill-btn pill-gold" href="mailto:support@freduniverse.com">Write to me</a>
+        <a class="pill-btn pill-ghost" href="#questions">Frequent questions</a>
+      </div>
+      <div class="chain">Every email is read by a person · Reply usually within 24 hours · English or German</div>
+    </div>
+
+    <aside class="desk" aria-label="Contact">
+      <div class="d-eye">Concierge desk</div>
+      <div class="d-name">How to reach me</div>
+      <div class="d-sub">Just write the way you would to a friend.</div>
+      <a class="d-mail" href="mailto:support@freduniverse.com">support@freduniverse.com<small>For everything about FRED eats</small></a>
+      <ul>
+        <li><b>1</b><span>What happened, and where in the app?</span></li>
+        <li><b>2</b><span>iPhone or Android</span></li>
+        <li><b>3</b><span>A screenshot often helps me most.</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Quick help</div>
+      <h2>What is it about?</h2>
+      <div class="quick">
+        <a class="q" href="#club-en"><span class="ico star">✦</span><b>FRED Club</b><span>Cancel, restore or manage your subscription.</span><i>To the answers →</i></a>
+        <a class="q" href="#account-en"><span class="ico">👤</span><b>Account</b><span>Sign in, switch phones, delete your account.</span><i>To the answers →</i></a>
+        <a class="q" href="#places-en"><span class="ico">🍽️</span><b>Places</b><span>Cities, wrong details, missing places.</span><i>To the answers →</i></a>
+        <a class="q" href="#restaurants-en"><span class="ico">👨‍🍳</span><b>For restaurants</b><span>Connect your place, menu, team.</span><i>To the answers →</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <div class="eyebrow">Frequent questions</div>
+      <h2>The answers people look for most.</h2>
+      <div class="rule"></div>
+      <div class="faq">
+        <div class="group" id="club-en">FRED Club</div>
+        <details>
+          <summary>How do I cancel FRED Club?</summary>
+          <div class="a">
+            <p>Your subscription runs through Apple or Google, so you cancel it in your device settings:</p>
+            <p><strong>iPhone:</strong> <span class="path"><em>Settings</em>→<em>your name</em>→<em>Subscriptions</em></span></p>
+            <p><strong>Android:</strong> <span class="path"><em>Play Store</em>→<em>Profile</em>→<em>Payments and subscriptions</em></span></p>
+            <p>If you cancel at least 24 hours before it ends, it won’t renew. Everything stays open until the end of the paid period.</p>
+          </div>
+        </details>
+        <details>
+          <summary>I paid, but the Club isn’t active</summary>
+          <div class="a">
+            <p>Open FRED Club in the app and tap <strong>Restore purchases</strong>. Use the same Apple ID or Google account you bought it with. If that doesn’t help, write to me and I’ll look into it.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What can I do without a subscription?</summary>
+          <div class="a">
+            <p>Even without a subscription or an account, you can discover all places, the map and events. FRED Club adds the chat with me, your lists and friends.</p>
+          </div>
+        </details>
+
+        <div class="group" id="account-en">Account</div>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <div class="a">
+            <p>Right in the app: <span class="path"><em>Profile</em>→<em>Delete account</em></span></p>
+            <p>What gets deleted is explained in the <a href="datenschutz.html">privacy policy</a>. Cancel a running subscription separately in your device settings, otherwise it keeps running with Apple or Google.</p>
+          </div>
+        </details>
+        <details>
+          <summary>I have a new phone</summary>
+          <div class="a">
+            <p>Sign in with the same Apple or Google account as before. Your “Want to go” and “Visited” lists, your profile and your friends are stored on my server and come with you.</p>
+          </div>
+        </details>
+
+        <div class="group" id="places-en">Places</div>
+        <details>
+          <summary>Which cities does FRED cover?</summary>
+          <div class="a">
+            <p>Right now Lucerne and Máncora (Peru). More cities will follow. I check every place by hand, so FRED grows city by city, not all at once.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Something about a place is wrong</summary>
+          <div class="a">
+            <p>Tell me which place and what’s wrong, for example opening hours, the menu or a place that has closed. I’ll check and fix it.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can a place pay to be recommended?</summary>
+          <div class="a">
+            <p>No. No place pays for a recommendation or a better spot. My recommendation can’t be bought. Only earned.</p>
+          </div>
+        </details>
+
+        <div class="group" id="restaurants-en">For restaurants</div>
+        <details>
+          <summary>How do I connect my restaurant?</summary>
+          <div class="a">
+            <p>In the app: <span class="path"><em>Profile</em>→<em>For restaurants</em></span></p>
+            <p>Choose your place and confirm it with an email address of the restaurant or a photo of an invoice. Then send me your menu, events, photos and opening hours, and bring in your team with a QR code. Restaurant access is free.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Our place is missing or shouldn’t appear</summary>
+          <div class="a">
+            <p>If your place isn’t on FRED yet, write to me and I’ll add it. As admin, you can hide your restaurant in the app yourself at any time (“Not appearing on FRED”). Without access, an email is enough.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div class="eyebrow">Didn’t find it?</div>
+        <h2>Write to me.</h2>
+        <p class="lead">No question is too small. I read every message myself and get back to you.</p>
+        <div class="actions">
+          <a class="pill-btn pill-gold" href="mailto:support@freduniverse.com">support@freduniverse.com</a>
+        </div>
+        <p class="sign">“Not the top 3 for everyone. The right place for you, right now.”</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="mark" href="index.html">FRED<span>·</span><i>Universe</i></a>
+      <p>© 2026 FRED Universe · Emmenbrücke, Schweiz</p>
+    </div>
+    <ul>
+      <li><a href="support.html">Support</a></li>
+      <li><a href="impressum.html">Impressum</a></li>
+      <li><a href="datenschutz.html">Datenschutz</a></li>
+      <li><a href="https://restaurant-app-production-6ffc.up.railway.app/terms">Nutzungsbedingungen / Terms</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="recht.js"></script>
+</body>
+</html>
