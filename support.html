@@ -95,7 +95,9 @@
   .q span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
   .q i { display: inline-block; font-style: normal; color: var(--app-gold2); font-size: 13px; margin-top: 12px; }
   @media (max-width: 900px) { .quick { grid-template-columns: 1fr 1fr; } }
-  .q .ico.star { color: var(--gold); }
+  .q .ico { color: var(--app-gold2); }
+  .q .ico svg { width: 26px; height: 26px; }
+  .q .ico.star { color: var(--gold); font-size: 22px; line-height: 26px; height: 26px; }
   @media (max-width: 520px) {
     .quick { gap: 10px; }
     .q { padding: 16px 14px; }
@@ -170,7 +172,7 @@
     <aside class="desk" aria-label="Kontakt">
       <div class="d-eye">Concierge-Desk</div>
       <div class="d-name">So erreichst du mich</div>
-      <div class="d-sub">Schreib einfach, wie du es einem Freund schreiben würdest.</div>
+      <div class="d-sub">Schreib mir kurz, worum es geht. Ich kümmere mich darum.</div>
       <a class="d-mail" href="mailto:support@freduniverse.com">support@freduniverse.com<small>Für alles rund um FRED eats</small></a>
       <ul>
         <li><b>1</b><span>Was ist passiert, und wo in der App?</span></li>
@@ -186,9 +188,9 @@
       <h2>Worum geht es?</h2>
       <div class="quick">
         <a class="q" href="#club"><span class="ico star">✦</span><b>FRED Club</b><span>Abo kündigen, wiederherstellen, verwalten.</span><i>Zu den Antworten →</i></a>
-        <a class="q" href="#konto"><span class="ico">👤</span><b>Konto</b><span>Anmelden, Gerät wechseln, Konto löschen.</span><i>Zu den Antworten →</i></a>
-        <a class="q" href="#lokale"><span class="ico">🍽️</span><b>Lokale</b><span>Wo es FRED gibt, falsche Angaben, fehlende Lokale.</span><i>Zu den Antworten →</i></a>
-        <a class="q" href="#restaurants"><span class="ico">👨‍🍳</span><b>Für Restaurants</b><span>Lokal verbinden, Speisekarte, Team.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#konto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><b>Konto</b><span>Anmelden, Gerät wechseln, Konto löschen.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#lokale"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4.5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.2-3 3.6-3 6.5V13h3"/></svg></span><b>Lokale</b><span>Wo es FRED gibt, falsche Angaben, fehlende Lokale.</span><i>Zu den Antworten →</i></a>
+        <a class="q" href="#restaurants"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14.5V20h10v-5.5"/><path d="M7 14.5A4 4 0 0 1 6.4 7a4.5 4.5 0 0 1 8.4-2.2A4 4 0 1 1 17 14.5z"/><path d="M7 17h10"/></svg></span><b>Für Restaurants</b><span>Lokal verbinden, Speisekarte, Team.</span><i>Zu den Antworten →</i></a>
       </div>
     </div>
   </section>
@@ -307,7 +309,7 @@
     <aside class="desk" aria-label="Contact">
       <div class="d-eye">Concierge desk</div>
       <div class="d-name">How to reach me</div>
-      <div class="d-sub">Just write the way you would to a friend.</div>
+      <div class="d-sub">Tell me briefly what it’s about. I’ll take care of it.</div>
       <a class="d-mail" href="mailto:support@freduniverse.com">support@freduniverse.com<small>For everything about FRED eats</small></a>
       <ul>
         <li><b>1</b><span>What happened, and where in the app?</span></li>
@@ -323,9 +325,9 @@
       <h2>What is it about?</h2>
       <div class="quick">
         <a class="q" href="#club-en"><span class="ico star">✦</span><b>FRED Club</b><span>Cancel, restore or manage your subscription.</span><i>To the answers →</i></a>
-        <a class="q" href="#account-en"><span class="ico">👤</span><b>Account</b><span>Sign in, switch phones, delete your account.</span><i>To the answers →</i></a>
-        <a class="q" href="#places-en"><span class="ico">🍽️</span><b>Places</b><span>Where FRED is, wrong details, missing places.</span><i>To the answers →</i></a>
-        <a class="q" href="#restaurants-en"><span class="ico">👨‍🍳</span><b>For restaurants</b><span>Connect your place, menu, team.</span><i>To the answers →</i></a>
+        <a class="q" href="#account-en"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.8 3.7-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><b>Account</b><span>Sign in, switch phones, delete your account.</span><i>To the answers →</i></a>
+        <a class="q" href="#places-en"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v4.5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.2-3 3.6-3 6.5V13h3"/></svg></span><b>Places</b><span>Where FRED is, wrong details, missing places.</span><i>To the answers →</i></a>
+        <a class="q" href="#restaurants-en"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14.5V20h10v-5.5"/><path d="M7 14.5A4 4 0 0 1 6.4 7a4.5 4.5 0 0 1 8.4-2.2A4 4 0 1 1 17 14.5z"/><path d="M7 17h10"/></svg></span><b>For restaurants</b><span>Connect your place, menu, team.</span><i>To the answers →</i></a>
       </div>
     </div>
   </section>
