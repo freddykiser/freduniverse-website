@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRED eats für Ihre Gäste · QR-Code und Karte</title>
+<meta name="theme-color" content="#0A0A0A">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --black:#0A0A0A; --gold:#C9A96E; --gold2:#C8A97E; --goldd:#9D7530; --cream:#F5EFE6; --muted:#948A7C; --card:#141414; --line:#262626; --goldline:#3A2F1C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--black); color: var(--cream); font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid rgba(201,169,110,.12); }
+  .bar { height: 64px; display: flex; align-items: center; }
+  .mark { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 26px; letter-spacing: -.5px; text-decoration: none; color: var(--cream); }
+  .mark span { color: var(--gold); }
+  .mark i { font-family: 'Inter', sans-serif; font-style: normal; font-weight: 400; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin-bottom: 16px; }
+  .lead { color: rgba(245,239,230,.8); max-width: 600px; line-height: 1.65; }
+  section { padding: 56px 0 8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 32px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .tile .n { font-family: 'Playfair Display', Georgia, serif; color: var(--gold); }
+  .tile b { font-size: 17px; }
+  .tile p { color: var(--muted); font-size: 14px; line-height: 1.55; flex: 1; }
+  .qrbox { background: #fff; border-radius: 14px; padding: 12px; width: 150px; height: 150px; }
+  .qrbox img { width: 100%; height: 100%; display: block; }
+  .link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--gold2); background: #0E0E0E; border: 1px solid var(--goldline); border-radius: 10px; padding: 10px 12px; word-break: break-all; }
+  .btn { align-self: flex-start; font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; text-decoration: none; cursor: pointer; border-radius: 999px; padding: 12px 18px; border: 1px solid var(--goldd); background: var(--goldd); color: #000; }
+  .btn.ghost { background: var(--card); color: var(--gold2); border-color: var(--goldline); }
+  .foot { padding-top: 48px; padding-bottom: 56px; color: var(--muted); font-size: 13px; }
+  .foot a { color: var(--muted); }
+
+  /* Karte (Vorschau + Druck): A6 hochkant, hell, druckfreundlich */
+  .cards-preview { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 28px; }
+  .fcard { width: 105mm; height: 148mm; background: #FBF8F3; color: #111; border-radius: 6px; padding: 11mm 10mm 9mm; display: flex; flex-direction: column; align-items: center; text-align: center; font-family: 'Inter', sans-serif; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .fcard .fm { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 21pt; letter-spacing: -.3px; }
+  .fcard .fm span { color: #B08A4E; }
+  .fcard .fm i { font-family: 'Inter', sans-serif; font-style: normal; font-weight: 500; font-size: 10pt; letter-spacing: 2.5px; text-transform: uppercase; color: #8A7F70; margin-left: 4px; }
+  .fcard .rule { width: 14mm; height: 1.2px; background: #B08A4E; margin: 5mm 0 5mm; }
+  .fcard h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 19pt; line-height: 1.12; }
+  .fcard h3 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400; font-size: 13pt; color: #6E6458; margin-top: 1.5mm; }
+  .fcard .q { width: 46mm; height: 46mm; margin: 6mm 0 4mm; }
+  .fcard .q img { width: 100%; height: 100%; display: block; }
+  .fcard .t { font-size: 8.6pt; line-height: 1.45; color: #333; max-width: 78mm; }
+  .fcard .t + .t { color: #6E6458; margin-top: 1.5mm; }
+  .fcard .url { margin-top: auto; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: #8A7F70; }
+
+  #druck { display: none; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    header, main, .foot { display: none !important; }
+    #druck { display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; width: 210mm; height: 297mm; }
+    #druck .fcard { box-shadow: none; border-radius: 0; height: 148.5mm; outline: 0.2mm dashed #ccc; outline-offset: -0.1mm; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="mark" href="index.html">FRED<span>·</span><i>eats</i></a></div></header>
+
+<main class="wrap">
+  <section>
+    <div class="eyebrow">Für Ihre Gäste</div>
+    <h1>Zeigen Sie Ihren Gästen FRED.</h1>
+    <p class="lead">Ihr persönlicher Link und QR-Code führen direkt zu FRED eats, auf dem iPhone in den App Store, auf Android zu Google Play. Gratis für Ihre Gäste.</p>
+
+    <div class="grid">
+      <div class="tile">
+        <span class="n">01</span><b>Ihr Link</b>
+        <p>Für Website, Buchungsbestätigung, Mail vor der Anreise, WLAN-Seite oder Instagram.</p>
+        <div class="link" id="link"></div>
+        <button class="btn ghost" id="kopieren" type="button">Link kopieren</button>
+      </div>
+      <div class="tile">
+        <span class="n">02</span><b>Ihr QR-Code</b>
+        <p>Für Rezeption, Speisekarte, Tischaufsteller oder Bildschirm.</p>
+        <div class="qrbox"><img class="qr" alt="Ihr QR-Code zu FRED eats"></div>
+        <a class="btn ghost" id="laden" download>QR-Code herunterladen</a>
+      </div>
+      <div class="tile">
+        <span class="n">03</span><b>Karte zum Ausdrucken</b>
+        <p>Vier Karten im Format A6 auf einem A4-Blatt, zum Zuschneiden. Für Zimmer, Rezeption oder Tisch.</p>
+        <button class="btn" id="drucken" type="button">Karten drucken</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Vorschau der Karte</div>
+    <div class="cards-preview" id="vorschau"></div>
+  </section>
+</main>
+
+<div id="druck"></div>
+
+<footer class="wrap foot">Fragen? <a href="mailto:freddy@freduniverse.com">freddy@freduniverse.com</a> · <a href="index.html">freduniverse.com</a></footer>
+
+<template id="karte">
+  <div class="fcard">
+    <div class="fm">FRED<span>·</span><i>eats</i></div>
+    <div class="rule"></div>
+    <h2>Wo essen wir heute?</h2>
+    <h3>Where shall we eat today?</h3>
+    <div class="q"><img class="qr" alt="QR-Code"></div>
+    <div class="t">Code scannen: FRED zeigt dir die Lokale, die jetzt zu dir passen.</div>
+    <div class="t">Scan the code: FRED shows you the places that suit you right now.</div>
+    <div class="url">Gratis · iPhone &amp; Android · freduniverse.com</div>
+  </div>
+</template>
+
+<script>
+  var von = (new URLSearchParams(location.search).get("von") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 60);
+  var link = "https://freduniverse.com/app" + (von ? "?von=" + von : "");
+  var qr = von ? "qr/" + von + ".svg" : "qr/app.svg";
+  document.getElementById("link").textContent = link;
+  var tpl = document.getElementById("karte");
+  document.getElementById("vorschau").appendChild(tpl.content.cloneNode(true));
+  for (var i = 0; i < 4; i++) document.getElementById("druck").appendChild(tpl.content.cloneNode(true));
+  document.querySelectorAll("img.qr").forEach(function (img) {
+    img.onerror = function () { img.onerror = null; img.src = "qr/app.svg"; };
+    img.src = qr;
+  });
+  var dl = document.getElementById("laden");
+  dl.href = qr; dl.setAttribute("download", "FRED-eats-QR" + (von ? "-" + von : "") + ".svg");
+  document.getElementById("drucken").onclick = function () { window.print(); };
+  document.getElementById("kopieren").onclick = function (e) {
+    navigator.clipboard.writeText(link).then(function () { e.target.textContent = "Kopiert"; setTimeout(function () { e.target.textContent = "Link kopieren"; }, 1800); });
+  };
+</script>
+</body>
+</html>
