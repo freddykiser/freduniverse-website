@@ -51,12 +51,21 @@
   .fcard .url { margin-top: auto; font-size: 8pt; letter-spacing: 1.5px; text-transform: uppercase; color: #8A7F70; }
 
   #druck { display: none; }
+  .sprachen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .sprachen[hidden] { display: none; }
+  .sprachen span { width: 100%; color: var(--muted); font-size: 13px; }
+  .sprachen .btn { padding: 9px 14px; font-size: 13px; }
+  .vlang { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .vlang button { font: 600 12px/1 inherit; font-family: inherit; letter-spacing: 1px; border-radius: 999px; padding: 8px 12px; border: 1px solid var(--goldline); background: var(--card); color: var(--muted); cursor: pointer; }
+  .vlang button.on { color: var(--gold2); border-color: var(--goldd); }
   @page { size: A4; margin: 0; }
   @media print {
     body { background: #fff; }
     header, main, .foot { display: none !important; }
-    #druck { display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; width: 210mm; height: 297mm; }
-    #druck .fcard { box-shadow: none; border-radius: 0; height: 148.5mm; outline: 0.2mm dashed #ccc; outline-offset: -0.1mm; }
+    html, body { width: 100%; height: auto; overflow: visible; }
+    #druck { display: grid; grid-template-columns: 95mm 95mm; grid-template-rows: 134mm 134mm; width: 190mm; height: 268mm; margin: 0 auto; overflow: hidden; page-break-inside: avoid; break-inside: avoid; }
+    #druck .fcard { box-shadow: none; border-radius: 0; width: 95mm; height: 134mm; padding: 9mm 8mm 7mm; outline: 0.2mm dashed #bbb; outline-offset: -0.1mm; page-break-inside: avoid; }
+    #druck .fcard .q { width: 42mm; height: 42mm; margin: 5mm 0 4mm; }
   }
 </style>
 </head>
@@ -84,14 +93,22 @@
       </div>
       <div class="tile">
         <span class="n">03</span><b>Karte zum Ausdrucken</b>
-        <p>Vier Karten im Format A6 auf einem A4-Blatt, zum Zuschneiden. Für Zimmer, Rezeption oder Tisch.</p>
+        <p>Vier Karten auf einem A4-Blatt, zum Zuschneiden, in Deutsch, Englisch, Französisch oder Spanisch. Für Zimmer, Rezeption oder Tisch.</p>
         <button class="btn" id="drucken" type="button">Karten drucken</button>
+        <div class="sprachen" id="sprachen" hidden>
+          <span>Sprache der Karten:</span>
+          <button class="btn ghost" type="button" data-l="de">Deutsch</button>
+          <button class="btn ghost" type="button" data-l="en">English</button>
+          <button class="btn ghost" type="button" data-l="fr">Français</button>
+          <button class="btn ghost" type="button" data-l="es">Español</button>
+        </div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="eyebrow">Vorschau der Karte</div>
+    <div class="vlang" id="vlang"><button data-l="de" class="on">DE</button><button data-l="en">EN</button><button data-l="fr">FR</button><button data-l="es">ES</button></div>
     <div class="cards-preview" id="vorschau"></div>
   </section>
 </main>
@@ -104,12 +121,10 @@
   <div class="fcard">
     <div class="fm">FRED<span>·</span><i>eats</i></div>
     <div class="rule"></div>
-    <h2>Wo essen wir heute?</h2>
-    <h3>Where shall we eat today?</h3>
+    <h2 data-k="h"></h2>
     <div class="q"><img class="qr" alt="QR-Code"></div>
-    <div class="t">Code scannen: FRED zeigt dir die Lokale, die jetzt zu dir passen.</div>
-    <div class="t">Scan the code: FRED shows you the places that suit you right now.</div>
-    <div class="url">Gratis · iPhone &amp; Android · freduniverse.com</div>
+    <div class="t" data-k="t"></div>
+    <div class="url" data-k="u"></div>
   </div>
 </template>
 
@@ -118,16 +133,43 @@
   var link = "https://freduniverse.com/app" + (von ? "?von=" + von : "");
   var qr = von ? "qr/" + von + ".svg" : "qr/app.svg";
   document.getElementById("link").textContent = link;
+  var TEXT = {
+    de: { h: "Wo essen wir heute?", t: "Code scannen: FRED zeigt dir die Lokale, die jetzt zu dir passen.", u: "Gratis · iPhone & Android · freduniverse.com" },
+    en: { h: "Where shall we eat today?", t: "Scan the code: FRED shows you the places that suit you right now.", u: "Free · iPhone & Android · freduniverse.com" },
+    fr: { h: "Où mange-t-on aujourd’hui ?", t: "Scannez le code : FRED vous montre les adresses qui vous correspondent en ce moment.", u: "Gratuit · iPhone & Android · freduniverse.com" },
+    es: { h: "¿Dónde comemos hoy?", t: "Escanea el código: FRED te muestra los sitios que encajan contigo ahora mismo.", u: "Gratis · iPhone y Android · freduniverse.com" }
+  };
   var tpl = document.getElementById("karte");
-  document.getElementById("vorschau").appendChild(tpl.content.cloneNode(true));
-  for (var i = 0; i < 4; i++) document.getElementById("druck").appendChild(tpl.content.cloneNode(true));
-  document.querySelectorAll("img.qr").forEach(function (img) {
-    img.onerror = function () { img.onerror = null; img.src = "qr/app.svg"; };
-    img.src = qr;
+  function karten(ziel, anzahl, l) {
+    var box = document.getElementById(ziel); box.innerHTML = "";
+    for (var i = 0; i < anzahl; i++) {
+      var k = tpl.content.cloneNode(true);
+      k.querySelectorAll("[data-k]").forEach(function (e) { e.textContent = TEXT[l][e.dataset.k]; });
+      var img = k.querySelector("img.qr");
+      img.onerror = function () { this.onerror = null; this.src = "qr/app.svg"; };
+      img.src = qr;
+      box.appendChild(k);
+    }
+  }
+  karten("vorschau", 1, "de");
+  document.querySelectorAll("#vlang button").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("#vlang button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      karten("vorschau", 1, b.dataset.l);
+    };
   });
   var dl = document.getElementById("laden");
   dl.href = qr; dl.setAttribute("download", "FRED-eats-QR" + (von ? "-" + von : "") + ".svg");
-  document.getElementById("drucken").onclick = function () { window.print(); };
+  // Karten drucken → Sprache wählen → 4 Karten in dieser Sprache auf einem A4-Blatt
+  document.getElementById("drucken").onclick = function () { document.getElementById("sprachen").hidden = false; this.hidden = true; };
+  document.querySelectorAll("#sprachen button").forEach(function (b) {
+    b.onclick = function () {
+      karten("druck", 4, b.dataset.l);
+      var bilder = Array.prototype.slice.call(document.querySelectorAll("#druck img"));
+      Promise.all(bilder.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }))
+        .then(function () { window.print(); });
+    };
+  });
   document.getElementById("kopieren").onclick = function (e) {
     navigator.clipboard.writeText(link).then(function () { e.target.textContent = "Kopiert"; setTimeout(function () { e.target.textContent = "Link kopieren"; }, 1800); });
   };
